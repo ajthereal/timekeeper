@@ -7,6 +7,8 @@ A stage timer for live events. One screen shows the time, another device control
 
 On the display iPad, set Auto-Lock to Never and, if you like, Share > Add to Home Screen for full screen.
 
+Home and Control follow the device's light or dark setting; the Display colours stay the same in both.
+
 **Next event:** in Control, tap "Events", then "New event", or "Duplicate" an old one. Changes save by themselves.
 
 **Backup or move a rundown:** tap "Events", then "Copy link". Opening that link on any device imports the event.

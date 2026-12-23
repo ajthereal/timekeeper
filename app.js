@@ -498,6 +498,11 @@ function route() {
   const r = location.hash === '#display' || location.hash === '#control' ? location.hash.slice(1) : 'home';
   for (const id of ['home', 'display', 'control']) $('#' + id).hidden = id !== r;
   document.body.classList.toggle('on-display', r === 'display');
+  // Safari's top bar: always navy around the Display, otherwise follows light/dark
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    m.dataset.own = m.dataset.own || m.content;
+    m.content = r === 'display' ? '#0B1536' : m.dataset.own;
+  });
   document.querySelectorAll('dialog[open]').forEach((d) => d.close());
   $('#d-overlay').hidden = true;
   titleKey = messageKey = shownDigits = '';
