@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1536">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Timekeeper">
+<title>Timekeeper</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home" hidden>
+  <h1>Timekeeper</h1>
+  <a class="choice choice-display" href="#display"><b>Display</b><span>Put this on the iPad facing the speaker</span></a>
+  <a class="choice choice-control" href="#control"><b>Control</b><span>Use this on your phone or other iPad</span></a>
+</main>
+
+<main id="display" hidden>
+  <div id="stage">
+    <header>
+      <p id="d-who"></p>
+      <h1 id="d-title"></h1>
+    </header>
+    <p id="d-label"></p>
+    <div id="d-time" role="timer"><svg id="d-digits" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+    <div id="d-bar"><i></i></div>
+    <footer><p id="d-next"></p><p id="d-clock"></p></footer>
+  </div>
+  <div id="d-message" hidden><p></p></div>
+  <p id="d-net" role="status"></p>
+  <div id="d-black" hidden></div>
+  <div id="d-flash"></div>
+  <div id="d-overlay" hidden>
+    <div>
+      <button id="d-full" type="button">Fullscreen</button>
+      <a href="#">Home</a>
+    </div>
+    <p id="d-sleep" hidden>This screen may sleep. Set Auto-Lock to Never in Settings.</p>
+  </div>
+</main>
+
+<main id="control" hidden>
+  <header class="top">
+    <a class="home-link" href="#">Home</a>
+    <div class="top-name">
+      <h1 id="c-event"></h1>
+      <p id="c-conn" role="status"><i></i><span></span></p>
+    </div>
+    <button id="c-events" type="button" class="btn">Events</button>
+  </header>
+
+  <div class="columns">
+    <div class="controls">
+      <section id="c-now">
+        <p id="c-title"></p>
+        <p id="c-who"></p>
+        <p id="c-time" role="timer"></p>
+        <p id="c-truth"></p>
+      </section>
+
+      <button id="c-main" type="button" class="btn primary">Start</button>
+      <button id="c-next" type="button" class="btn next">Next</button>
+      <div class="row three">
+        <button type="button" class="btn" data-adj="-1" aria-label="Remove 1 minute">−1 min</button>
+        <button type="button" class="btn" data-adj="1" aria-label="Add 1 minute">+1 min</button>
+        <button type="button" class="btn" data-adj="5" aria-label="Add 5 minutes">+5 min</button>
+      </div>
+      <div class="row">
+        <button id="c-restart" type="button" class="btn" aria-label="Restart this item">Restart</button>
+        <button id="c-prev" type="button" class="btn" aria-label="Previous item">Previous</button>
+      </div>
+
+      <section class="speak">
+        <h2>Message to speaker</h2>
+        <div id="c-on" hidden><p></p><button id="c-clear" type="button" class="btn">Clear</button></div>
+        <div class="chips">
+          <button type="button">Please wrap up</button>
+          <button type="button">1 more minute</button>
+          <button type="button">Speak louder</button>
+          <button type="button">Slow down</button>
+        </div>
+        <form id="c-form">
+          <input id="c-text" type="text" maxlength="120" placeholder="Type a message" aria-label="Message to speaker" autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <div class="row">
+          <button id="c-flash" type="button" class="btn">Flash screen</button>
+          <button id="c-black" type="button" class="btn">Black screen</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="rundown">
+      <h2>Rundown</h2>
+      <div class="event-fields">
+        <label>Event name<input id="c-name" type="text" maxlength="80" placeholder="Untitled event" autocomplete="off"></label>
+        <label>Start time<input id="c-start" type="time"></label>
+      </div>
+      <ol id="c-list"></ol>
+      <button id="c-add" type="button" class="btn add">Add item</button>
+    </section>
+  </div>
+
+  <div id="c-toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+
+  <dialog id="edit" aria-labelledby="edit-h">
+    <form id="edit-form">
+      <div class="sheet-head"><h2 id="edit-h">Edit item</h2><button type="button" class="btn" data-close>Cancel</button></div>
+      <label>Title<input id="e-title" type="text" maxlength="120" autocomplete="off"></label>
+      <label>Who<input id="e-who" type="text" maxlength="120" autocomplete="off"></label>
+      <div class="row">
+        <label>Minutes<input id="e-min" type="number" min="0" max="360" inputmode="numeric"></label>
+        <label>Seconds<input id="e-sec" type="number" min="0" max="59" inputmode="numeric"></label>
+      </div>
+      <button type="submit" class="btn primary">Save</button>
+      <button id="e-start" type="button" class="btn next">Start this now</button>
+      <div class="row">
+        <button id="e-up" type="button" class="btn">Move up</button>
+        <button id="e-down" type="button" class="btn">Move down</button>
+      </div>
+      <div class="row">
+        <button id="e-dup" type="button" class="btn">Duplicate</button>
+        <button id="e-del" type="button" class="btn danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="events" aria-labelledby="events-h">
+    <div class="sheet-head"><h2 id="events-h">Events</h2><button type="button" class="btn" data-close>Close</button></div>
+    <p id="ev-note" role="status"></p>
+    <ul id="ev-list"></ul>
+    <button id="ev-new" type="button" class="btn primary">New event</button>
+  </dialog>
+</main>
+
+<script src="vendor/supabase.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
